@@ -13,6 +13,7 @@ const menuPanel = document.querySelector('[data-menu-panel]');
 const bookingDialog = document.querySelector('[data-booking-dialog]');
 const toast = document.querySelector('[data-toast]');
 const backToTop = document.querySelector('[data-back-to-top]');
+const scrollProgress = document.querySelector('[data-scroll-progress]');
 let menuTimeline;
 
 const setMenu = (isOpen) => {
@@ -109,6 +110,14 @@ const updateHeader = () => {
   }
 };
 
+const updateScrollProgress = () => {
+  if (!scrollProgress) return;
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+  if (canAnimate) gsap.set(scrollProgress, { scaleX: progress });
+  else scrollProgress.style.transform = `scaleX(${progress})`;
+};
+
 let backButtonVisible = false;
 const updateBackToTop = () => {
   if (!backToTop) return;
@@ -133,11 +142,14 @@ const updateBackToTop = () => {
 };
 
 updateHeader();
+updateScrollProgress();
 updateBackToTop();
 window.addEventListener('scroll', () => {
   updateHeader();
+  updateScrollProgress();
   updateBackToTop();
 }, { passive: true });
+window.addEventListener('resize', updateScrollProgress, { passive: true });
 
 backToTop?.addEventListener('click', () => {
   if (canAnimate && ScrollToPlugin) {
@@ -172,6 +184,14 @@ const markVisible = (element) => {
     { autoAlpha: 0, y: 24, filter: 'blur(7px)' },
     { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.82, delay, ease: 'expo.out', clearProps: 'transform,opacity,filter,visibility' },
   );
+
+  const textTargets = element.querySelectorAll('[data-reveal-text], h3, .footer-link, .service-detail > summary');
+  if (textTargets.length) {
+    gsap.fromTo(textTargets,
+      { autoAlpha: 0, y: 18, filter: 'blur(5px)' },
+      { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.62, delay: delay + 0.14, stagger: 0.06, ease: 'expo.out', clearProps: 'transform,opacity,filter,visibility' },
+    );
+  }
 };
 
 const heroElements = document.querySelectorAll('.hero .reveal');
@@ -214,9 +234,26 @@ if ('IntersectionObserver' in window) {
 }
 
 if (canAnimate) {
+  const marqueeObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const tween = entry.target._marqueeTween;
+      if (!tween) return;
+      if (document.hidden || !entry.isIntersecting) tween.pause();
+      else tween.resume();
+    });
+  }, { rootMargin: '120px 0px' });
+
   document.querySelectorAll('.signal-strip__track, .pill-marquee__track').forEach((track) => {
     track.style.animation = 'none';
-    gsap.to(track, { xPercent: -50, duration: track.classList.contains('pill-marquee__track') ? 28 : 24, ease: 'none', repeat: -1 });
+    track._marqueeTween = gsap.to(track, { xPercent: -50, duration: track.classList.contains('pill-marquee__track') ? 28 : 24, ease: 'none', repeat: -1, paused: true });
+    marqueeObserver.observe(track);
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    document.querySelectorAll('.signal-strip__track, .pill-marquee__track').forEach((track) => {
+      if (document.hidden) track._marqueeTween?.pause();
+      else if (track.getBoundingClientRect().bottom > 0 && track.getBoundingClientRect().top < window.innerHeight) track._marqueeTween?.resume();
+    });
   });
 }
 

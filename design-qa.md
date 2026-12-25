@@ -17,6 +17,9 @@ Jan Barber Club demo built from the VS/Goods structural and motion direction, wi
 - [x] `:focus-visible` states are visible and interactive targets meet the 44px minimum where practical.
 - [x] Entrance motion is one-shot via GSAP + IntersectionObserver and has a `prefers-reduced-motion` fallback.
 - [x] GSAP animates hero entrance, floating title treatment, menu open/close, smooth anchor scroll, back-to-top, filters, service disclosures and marquee loops.
+- [x] Hero title floating starts after the entrance timeline and keeps a measured gap from the lede and CTA at 390, 768 and 1440px.
+- [x] Section headings and service rows have independent text-level reveals; the reading-progress line updates on scroll.
+- [x] Marquee loops pause offscreen and when the document is hidden to avoid wasting motion budget.
 - [x] Motion uses transform, opacity and filter; no autoplay sound or continuous scroll hijacking.
 - [x] Placeholder images carry visible labels and are documented for replacement.
 - [x] No fabricated prices, reviews, team names or opening hours.

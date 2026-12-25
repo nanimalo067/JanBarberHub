@@ -17,7 +17,7 @@ python3 -m http.server 4173 --bind 0.0.0.0
 ```text
 index.html          # разметка и данные страницы
 styles.css          # токены, responsive layout и motion
-script.js           # GSAP motion, меню, фильтры, диалог записи, clipboard и Escape
+script.js           # GSAP motion, scroll progress, меню, фильтры, диалог записи, clipboard и Escape
 assets/fonts.css    # локальные @font-face
 assets/fonts/       # DM Sans и Space Grotesk
 assets/gsap.min.js  # локальный GSAP runtime
@@ -38,3 +38,10 @@ GITHUB_HOSTING_PROMPT.md # готовая инструкция для публи
 - https://yandex.ru/maps/org/jan_barber_club/209571242297
 
 Цены, имена мастеров, часы работы, отзывы и портфолио в исходных данных не указаны — они не выдуманы и вынесены в прямое уточнение через Telegram-бота.
+
+## Motion pass
+
+- Hero copy appears in a staged sequence, then settles into a restrained floating loop.
+- Section headings and service rows reveal independently after their parent block enters the viewport.
+- The top progress line communicates reading position across the long-form page.
+- Marquees pause when they leave the viewport or the tab becomes hidden.
