@@ -67,7 +67,7 @@
         <div class="hero__content content-width">
           <div class="hero__copy reveal">
             <p class="eyebrow eyebrow--light">Барбершоп / Москва</p>
-            <h1 id="hero-title">Ничего лишнего.<br /><em>Только ваш стиль</em></h1>
+            <h1 id="hero-title"><span class="hero-title-line">Ничего лишнего.</span><br /><span class="hero-title-line"><em>Только ваш стиль</em></span></h1>
             <p class="hero__lede">Мужские стрижки и уход в Головинском районе. Запись — через Telegram-бот.</p>
             <div class="hero__actions">
               <a class="button button--light" href="https://t.me/JANBarberClub_bot" target="_blank" rel="noreferrer">
@@ -251,6 +251,10 @@
       </section>
     </main>
 
+    <button class="back-to-top" type="button" aria-label="Вернуться наверх" data-back-to-top>
+      <span aria-hidden="true">↑</span>
+    </button>
+
     <dialog class="booking-dialog" data-booking-dialog aria-labelledby="booking-title">
       <div class="booking-dialog__inner">
         <button class="dialog-close" type="button" aria-label="Закрыть окно" data-close-booking>×</button>
@@ -266,6 +270,8 @@
     </dialog>
 
     <div class="toast" role="status" aria-live="polite" data-toast></div>
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/ScrollToPlugin.min.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

@@ -10,16 +10,18 @@ python3 -m http.server 4173 --bind 0.0.0.0
 
 Затем открыть `http://localhost:4173/`.
 
-Сайт не требует сборщика, npm или внешнего CDN: стили, шрифты и placeholder-изображения лежат локально в архиве. Достаточно загрузить все файлы на любой static hosting, включая GitHub Pages.
+Сайт не требует сборщика, npm или внешнего CDN: стили, шрифты, GSAP и placeholder-изображения лежат локально в архиве. Достаточно загрузить все файлы на любой static hosting, включая GitHub Pages.
 
 ## Структура
 
 ```text
 index.html          # разметка и данные страницы
 styles.css          # токены, responsive layout и motion
-script.js           # меню, фильтры, диалог записи, clipboard и Escape
+script.js           # GSAP motion, меню, фильтры, диалог записи, clipboard и Escape
 assets/fonts.css    # локальные @font-face
 assets/fonts/       # DM Sans и Space Grotesk
+assets/gsap.min.js  # локальный GSAP runtime
+assets/ScrollToPlugin.min.js # GSAP-плавный scroll по якорям
 assets/*.jpg        # локальные временные изображения-концепты
 sources.md          # источники данных и аудит референса
 design-qa.md        # результаты responsive и interaction QA
