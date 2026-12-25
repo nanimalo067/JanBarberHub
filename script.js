@@ -180,6 +180,11 @@ if (canAnimate) {
   const heroCopy = document.querySelector('.hero__copy');
   const heroAside = document.querySelector('.hero__aside');
   const titleLines = document.querySelectorAll('.hero-title-line');
+  const startHeroFloat = () => {
+    gsap.to(titleLines, { y: -2, rotation: 0.12, duration: 3.8, ease: 'sine.inOut', repeat: -1, yoyo: true, stagger: 0.24 });
+    gsap.to('.hero-note', { y: -4, duration: 4.2, ease: 'sine.inOut', repeat: -1, yoyo: true });
+    gsap.to('.hero-scroll i', { scaleY: 0.55, transformOrigin: 'top center', duration: 1.6, ease: 'sine.inOut', repeat: -1, yoyo: true });
+  };
   const heroTimeline = gsap.timeline({ defaults: { ease: 'expo.out' } });
   heroTimeline
     .fromTo('.site-nav > *', { autoAlpha: 0, y: -16 }, { autoAlpha: 1, y: 0, duration: 0.58, stagger: 0.07 }, 0)
@@ -188,11 +193,8 @@ if (canAnimate) {
     .fromTo(titleLines, { autoAlpha: 0, y: 58, filter: 'blur(12px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.72, stagger: 0.1, clearProps: 'transform,opacity,filter,visibility' }, 0.38)
     .fromTo('.hero__lede', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.5, clearProps: 'transform,opacity,visibility' }, 0.86)
     .fromTo('.hero__actions > *', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.48, stagger: 0.08, clearProps: 'transform,opacity,visibility' }, 1.02)
-    .fromTo(heroAside, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.62, clearProps: 'transform,opacity,visibility' }, 0.72);
-
-  gsap.to(titleLines, { y: 4, rotation: 0.25, duration: 3.2, ease: 'sine.inOut', repeat: -1, yoyo: true, stagger: 0.24 });
-  gsap.to('.hero-note', { y: -6, duration: 3.8, ease: 'sine.inOut', repeat: -1, yoyo: true });
-  gsap.to('.hero-scroll i', { scaleY: 0.55, transformOrigin: 'top center', duration: 1.6, ease: 'sine.inOut', repeat: -1, yoyo: true });
+    .fromTo(heroAside, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.62, clearProps: 'transform,opacity,visibility' }, 0.72)
+    .call(startHeroFloat);
 } else {
   document.querySelectorAll('.reveal').forEach((element) => element.classList.add('is-visible'));
 }

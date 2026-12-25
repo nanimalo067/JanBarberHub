@@ -98,7 +98,7 @@ button { font: inherit; }
 .hero__grain { opacity: .15; mix-blend-mode: soft-light; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E"); }
 .hero__content { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding-bottom: 48px; }
 .hero__copy { max-width: 720px; }
-.hero h1 { margin: 20px 0 24px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(44px, 6.3vw, 92px); font-weight: 600; letter-spacing: -.065em; line-height: .92; }
+.hero h1 { margin: 20px 0 clamp(28px, 3vw, 34px); font-family: 'Space Grotesk', sans-serif; font-size: clamp(44px, 6.3vw, 92px); font-weight: 600; letter-spacing: -.065em; line-height: .92; }
 .hero-title-line { display: inline-block; will-change: transform, opacity; }
 .hero h1 em, h2 em { font-style: normal; color: var(--signal); }
 .hero__lede { max-width: 390px; margin: 0; color: rgba(240, 238, 232, .74); font-size: 15px; line-height: 1.45; }
